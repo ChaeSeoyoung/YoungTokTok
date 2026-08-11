@@ -1,0 +1,2 @@
+"""Independent Yeongtoktok authentication service."""
+

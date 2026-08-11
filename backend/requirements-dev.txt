@@ -1,0 +1,8 @@
+# 개발 전용 — 이미지에 설치하지 않는다 (Dockerfile은 requirements.txt만 COPY)
+# 채택 근거·호환 실측: docs/achieve/2026-07-20-pytest-도입-설계.md §3.1·§3.5
+pytest==9.1.1        # 테스트 러너 (설계 §3.1) — Python >=3.10
+pytest-cov==7.1.0    # 커버리지 (pytest>=7 요구, 기준선 81% — 설계 실측 3)
+ruff==0.15.22        # 이미 .venv에서 사용 중(naming-audit)이던 미기록 공백 해소
+hypothesis==6.157.0  # 속성 기반 테스트 — reaction 불변식 (설계 §3.5.3)
+schemathesis==4.24.0 # OpenAPI 계약 fuzz — 에러 응답 문서화와 세트 (설계 §3.5.4)
+pytest-asyncio==1.4.0  # story 비동기 테스트 — pytest>=8.4,<10 (PyPI 실측, pytest 9 허용). 런타임 혼입에서 dev로 이동(통합 설계 §3.6)

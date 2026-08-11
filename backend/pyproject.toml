@@ -1,0 +1,7 @@
+# pytest 실행 설정만 담는다 — [project]/[build-system] 없음(패키징 아님).
+# 설계·실측: docs/achieve/2026-07-20-pytest-도입-설계.md §3.3 (실측 4)
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+pythonpath = ["."]      # rootdir(레포 루트) 상대 — app 패키지 임포트 보장
+testpaths = ["tests"]   # 인자 없는 `pytest` 실행의 기본 수집 경로
+asyncio_mode = "strict" # story 비동기 테스트 (구 pytest.ini에서 이관 — 통합 설계 §4.3)

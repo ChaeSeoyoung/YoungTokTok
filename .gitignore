@@ -1,0 +1,38 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# JavaScript
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.hypothesis/
+.ruff_cache/
+
+# Model artifacts
+*.keras
+*.h5
+*.onnx
+
+# Local artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+work/
+outputs/

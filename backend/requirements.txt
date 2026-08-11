@@ -1,0 +1,24 @@
+# Python 3.12 (팀 합의: 2026-07-16)
+azure-cognitiveservices-speech==1.50.0
+python-dotenv==1.2.2
+numpy==2.5.1
+soundfile==0.14.0
+fastapi==0.139.0      # REST API (scene 콘텐츠 등) — 계약을 프론트에 제공하므로 명시 고정
+pydantic==2.13.4      # 응답/스키마 모델 직접 import (speech/router·story/schemas) — fastapi 전이 의존성에서 명시 고정 (uvicorn 교훈과 같은 계열)
+uvicorn==0.51.0       # 서버 실행 진입점 (제거 설계 §2.2)
+python-multipart==0.0.32  # FastAPI 파일 업로드 (공식 요구) — 발음 평가 API 사용 (제거 설계 §2.2)
+httpx2==2.7.0         # starlette TestClient + story source_client용 (httpx 폴백은 deprecated)
+soxr==1.1.0           # 브라우저 오디오(44.1/48kHz) → 16kHz 리샘플
+# story 생성 도메인 (통합 설계 §3.6 — 범위 핀을 설치 실측값으로 정확 고정, 2026-07-21)
+azure-core==1.41.0
+azure-search-documents==11.6.0
+sqlalchemy[asyncio]==2.0.48
+asyncpg==0.31.0
+pydantic-settings==2.13.1
+pwdlib[argon2]==0.3.0
+PyJWT==2.11.0
+email-validator==2.3.0
+azure-identity==1.25.3     # DefaultAzureCredential (키리스 운영 — 시스템 MI)
+azure-storage-blob==12.30.0  # stories/{id}/story.json + scene PNG 영속화
+# gradio==6.20.0 제거(2026-07-18, 제거 설계 §4.2) — 테스트 UI 폐지, REST API로 대체
+# sounddevice==0.5.5 제거(2026-07-18) — 참조하던 CLI 스크립트가 bcc4337에서 삭제된 사멸 의존성

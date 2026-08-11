@@ -1,0 +1,68 @@
+/* Baloo 2 is the latin fallback inside --font-display; Nunito was imported but
+   never referenced by any font stack, so it is intentionally not loaded. */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap');
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Cafe24 Ssurround';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.0/Cafe24Ssurround.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Brand palette (old :root vars): --text → ink, --background → surface,
+     --border → line. Each token also generates utilities (bg-primary,
+     text-sub, border-line, …) and stays usable as var(--color-*). */
+  --color-primary: #12c7c2;
+  --color-primary-dark: #0ea8a4;
+  --color-primary-soft: #e4f8f7;
+  --color-secondary: #ffc93c;
+  --color-accent: #8e5ae6;
+  --color-pink: #ff7bae;
+  --color-ink: #333d4d;
+  --color-sub: #8a94a6;
+  --color-surface: #f5fafa;
+  --color-line: #ececec;
+
+  --font-ui: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Cafe24 Ssurround", "Baloo 2", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --animate-rise: rise 0.32s ease;
+  --animate-pop: pop 0.32s ease;
+  --animate-pulse-bar: pulse-bar 0.5s ease-in-out infinite;
+  --animate-pulse-bar-slow: pulse-bar 0.6s ease-in-out infinite;
+  --animate-pulse-scale: pulse-scale 1s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes pulse-bar {
+    50% { transform: scaleY(1.6); }
+  }
+  @keyframes pulse-scale {
+    50% { transform: scale(1.08); }
+  }
+}
+
+@layer base {
+  html, body {
+    min-height: 100%;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+  }
+  /* Preflight resets buttons to cursor: default and form fields already
+     inherit the body font (font: inherit). */
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 4px solid rgba(18, 199, 194, 0.25);
+    outline-offset: 2px;
+  }
+}

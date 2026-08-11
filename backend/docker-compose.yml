@@ -1,0 +1,32 @@
+# 로컬 개발 환경 — 통합 백엔드 1서비스
+# 설계: branchs/docs/2026-07-21-integrated-backend-design.md §7.2
+# 기동: docker compose up --build
+# 테스트: docker compose run --rm backend python -m pytest -q -p no:cacheprovider
+#   (no:cacheprovider — /code는 비루트 소유가 아니어서 .pytest_cache 쓰기 경고 방지)
+#
+# 보간 변수는 COMPOSE_ 접두사 — compose가 이 폴더의 .env(팀 공유본)를 변수 보간에도
+# 쓰기 때문에, 앱 env와 같은 이름을 쓰면 팀 .env 값이 기본값을 조용히 덮는다
+# (backend-seoyeon-docker 실측 함정의 해법을 승계).
+services:
+  backend:
+    build:
+      context: .
+      target: dev
+    ports:
+      # 호스트 포트 충돌 시: BACKEND_HOST_PORT=9000 docker compose up (컨테이너 내부는 8000 고정)
+      - "${BACKEND_HOST_PORT:-8000}:8000"
+    env_file:
+      # .env 없이도 기동해야 하므로 required: false (스토리 생성은 템플릿 모드)
+      - path: .env
+        required: false
+    environment:
+      # 브라우저가 접근하는 공개 주소 — image_url·플레이스홀더 절대화 기준 (단일 오리진)
+      PUBLIC_BASE: ${COMPOSE_PUBLIC_BASE:-http://127.0.0.1:8000}
+      CORS_ALLOW_ORIGINS: ${COMPOSE_CORS_ALLOW_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      # 로컬 컨테이너에서 DefaultAzureCredential은 자격 증명 부재로 요청당 수십 초
+      # 지연 후 실패(실측) — 빈 문자열로 storage 비활성. ACA에서는 두지 말 것.
+      AZURE_STORAGE_ACCOUNT_URL: ""
+    volumes:
+      # 코드 변경 즉시 --reload 반영 (의존성 변경은 이미지 재빌드 필요)
+      - ./app:/code/app
+      - ./login_app:/code/login_app
