@@ -1,10 +1,10 @@
 # 🗣️ 영톡톡
 
+🏆 심사 및 투표 결과 1위 팀으로 선정
+
 <p align="center">
   <img src="./docs/images/youngtoktok-logo.jpg" alt="영톡톡 로고" width="520" />
 </p>
-
-🏆 심사 및 투표 결과 1위 팀으로 선정
 
 > **AI 동화와 감정·발음 피드백을 활용한 아동 말하기 학습 서비스**
 
