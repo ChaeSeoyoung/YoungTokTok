@@ -1,8 +1,8 @@
 # 🗣️ 영톡톡 (YoungTokTok)
 
-> AI 동화와 감정·발음 피드백을 활용한 아동 말하기 학습 서비스
+> **AI 동화와 감정·발음 피드백을 활용한 아동 말하기 학습 서비스**
 
-### **“이야기 속에서 즐겁게 말하고, 자신 있게 성장해요.”**
+### **"이야기 속에서 즐겁게 말하고, 자신 있게 성장해요."**
 
 영톡톡은 아이의 이름, 관심사와 목표 단어를 반영한 맞춤형 동화를 만들고 장면별 듣기·따라 말하기 활동을 제공하는 **아동 언어치료 보조 서비스**예요.
 
@@ -12,9 +12,9 @@
 
 ## 📌 프로젝트 소개
 
-아동의 말하기 학습은 같은 문장을 반복하는 과정에서 쉽게 흥미를 잃을 수 있고, 평가 결과가 직접 노출되면 말하기 자체를 부담스럽게 느낄 수 있어요.
+정부의 다양한 지원에도 불구하고 고가의 오프라인 언어치료 비용은 아동을 둔 가정에 큰 경제적 부담이 됩니다. 또한 아동의 말하기 학습은 같은 문장을 반복하는 과정에서 쉽게 흥미를 잃을 수 있고, 평가 결과가 직접 노출되면 말하기 자체를 부담스럽게 느낄 수 있어요.
 
-> **“아이가 좋아하는 이야기 안에서 자연스럽게 말하기를 연습할 수 없을까?”**
+> **"아이가 좋아하는 이야기 안에서 자연스럽게 말하기를 연습할 수 없을까?"**
 
 영톡톡은 생성형 AI로 아이마다 다른 동화를 만들고, 이야기의 등장인물이 되어 목표 문장을 따라 말하도록 유도해요. 표정에서 부정적인 감정이 감지되면 잠시 쉬어 가기를 제안하고, 발음 결과는 긍정적인 보상으로 바꿔 전달해요.
 
@@ -22,9 +22,22 @@
 
 ---
 
+## 👨‍💻 Team 4
+
+| 기여자 | 담당 영역 |
+| --- | --- |
+| `gunny` | 통합 백엔드, Azure 배포 및 서비스 안정화 |
+| `sampython1` | AI 스토리·RAG·TTS, 로그인 및 발음 기록 연동 |
+| `ChaeSeoyoung` | MediaPipe·GNN 감정 인식, 카메라 학습 흐름 |
+| `sycalstain` | Next.js 프런트엔드, 발음 평가·TTS UI 연동 |
+| `박정욱` | 초기 서비스 아키텍처, 프런트·백엔드 기반 설계 |
+| `seokyeong-kim` | FastAPI 백엔드 구조 구축 |
+
+---
+
 ## 🏗️ 시스템 아키텍처
 
-![영톡톡 시스템 아키텍처](./overall_structure.png)
+[![영톡톡 시스템 아키텍처](./overall_structure.png)](https://github.com/gunnysis/tools-speech-therapy-team4/blob/feature-final-media-seoyoung/overall_structure.png)
 
 영톡톡은 정적 웹 프런트엔드, FastAPI 통합 백엔드와 별도의 감정 추론 서버로 구성돼요. 백엔드는 Azure 기반 스토리 생성·검색·음성 서비스를 연결하고, 감정 서버는 MediaPipe 얼굴 랜드마크와 GNN 모델로 웹캠 이미지를 분석해요.
 
@@ -38,6 +51,7 @@
 - 공룡·동물·우주·왕국 등 선호 테마 선택
 - 연습할 목표 단어와 학습 난이도 설정
 - 장면별 동화 문장과 삽화 생성
+- RAG로 언어 학습 원칙과 아동 안전 가이드를 검색해 반영
 
 ### 🔊 동화 듣기 및 따라 말하기
 
@@ -53,17 +67,18 @@
 - 무음과 인식 실패를 구분한 안정적인 학습 흐름
 - 원점수 대신 칭찬 메시지와 스티커 제공
 
-### 😊 감정 인식 피드백
+### 😊 실시간 감정 인식 피드백
 
-- 웹캠 이미지에서 MediaPipe Face Mesh 랜드마크 추출
-- GNN 기반 6개 감정 분류
-- 말하기 전후 아이의 감정 상태 확인
-- 부정 감정 감지 시 쉬어 가기 제안
+- 웹캠 이미지에서 MediaPipe Face Mesh 랜드마크(478개) 추출
+- Graph Isomorphism Network(GNN) 기반 6개 감정 분류
+  (`angry`, `disgusted`, `happy`, `neutral`, `sad`, `surprised`)
+- 말하기 전후 아이의 감정 상태 확인, 부정 감정 감지 시 쉬어 가기 제안
+- 얼굴 미검출 시 중립 상태로 안전하게 폴백
 
 ### 🧸 아동 친화적 학습 경험
 
 - 평가 과정에서 점수와 부정적인 표현을 아동에게 노출하지 않음
-- 캐릭터의 칭찬과 보상으로 학습 동기 강화
+- 캐릭터의 칭찬과 보상(AR 캐릭터 마스크, 뱃지)으로 학습 동기 강화
 - 마이크·카메라 권한을 독립적으로 안내
 - API 오류가 발생해도 목 콘텐츠로 학습 흐름 유지
 
@@ -80,39 +95,30 @@
 
 ### Frontend
 
-- Next.js 16
-- React 19
-- TypeScript
+- Next.js 16, React 19, TypeScript
 - Tailwind CSS 4
-- Web Speech API
-- MediaDevices API
+- Web Speech API, MediaDevices API
 
 ### Backend
 
-- Python 3.12
-- FastAPI
-- Pydantic
-- SQLAlchemy Async
-- PostgreSQL
+- Python 3.12, FastAPI, Pydantic
+- SQLAlchemy Async, PostgreSQL
 
 ### AI · Speech
 
-- Azure OpenAI
-- Azure AI Search (RAG)
-- Azure AI Content Safety
-- Azure Speech TTS
-- Azure Speech Pronunciation Assessment
-- MediaPipe Face Mesh
-- TensorFlow · Keras
-- Spektral GNN
+- Azure OpenAI (RAG 기반 맞춤형 스토리 생성)
+- Azure AI Search (RAG), Azure AI Content Safety
+- Azure Speech TTS, Azure Speech Pronunciation Assessment
+- MediaPipe Face Mesh, TensorFlow · Keras, Spektral GNN
 
 ### Cloud · DevOps
 
-- Azure Static Web Apps
-- Azure Container Apps
-- Azure Blob Storage
-- Docker
-- GitHub Actions
+- Azure Static Web Apps, Azure Container Apps, Azure Blob Storage
+- Docker, GitHub Actions
+
+### Methodology
+
+- Agile / Bottom-Up Integration — 모듈 단위 개발 후 상향식 통합
 
 ---
 
@@ -129,7 +135,7 @@
 
 - MediaPipe에서 얼굴 랜드마크 478개 추출
 - 좌표 정규화 후 Graph Isomorphism Network에 입력
-- `angry`, `disgusted`, `happy`, `neutral`, `sad`, `surprised` 분류
+- 6개 감정(`angry`, `disgusted`, `happy`, `neutral`, `sad`, `surprised`) 분류
 - 얼굴 미검출 시 중립 상태로 안전하게 폴백
 
 ---
@@ -137,20 +143,25 @@
 ## 📂 프로젝트 구조
 
 ```text
-YoungTokTok
+tools-speech-therapy-team4
 │
-├── frontend
+├── tools-speech-therapy-team4-feature-final-frontend-jsy
 │   ├── app                  # 화면 및 API 클라이언트
 │   ├── public               # 캐릭터·정적 리소스
 │   └── tests                # 프런트엔드 테스트
 │
-├── backend
+├── tools-speech-therapy-team4-feature-final-backend-jsy
 │   ├── app                  # 스토리·음성·감정 API
 │   ├── login_app            # 인증·발음 기록 API
 │   ├── assets               # 기본 장면 이미지
 │   └── tests                # 백엔드 테스트
 │
-├── emotion-server           # MediaPipe·GNN 감정 추론 서버
+├── tools-speech-therapy-team4
+│   ├── python-server        # MediaPipe·GNN 감정 추론 서버
+│   └── Facial-Emotion-Classification
+│                            # 모델 실험 코드와 노트북
+│
+├── docs                     # 기능 설계 및 구현 계획
 ├── overall_structure.png    # 시스템 아키텍처
 └── workflow.png             # 서비스 동작 흐름
 ```
@@ -162,7 +173,7 @@ YoungTokTok
 ### 1️⃣ 통합 백엔드 실행
 
 ```powershell
-cd backend
+cd tools-speech-therapy-team4-feature-final-backend-jsy
 py -3.12 -m venv .venv
 .venv\Scripts\pip.exe install -r requirements.txt
 .venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8800
@@ -170,50 +181,37 @@ py -3.12 -m venv .venv
 
 백엔드 실행 전 `.env`에 PostgreSQL `DATABASE_URL`과 32자 이상의 `JWT_SECRET`을 설정해야 해요.
 
-기본 주소:
-
-```text
-http://127.0.0.1:8800
-```
-
-API 문서:
-
-```text
-http://127.0.0.1:8800/docs
-```
+- 기본 주소: `http://127.0.0.1:8800`
+- API 문서: `http://127.0.0.1:8800/docs`
 
 ### 2️⃣ 프런트엔드 실행
 
 ```bash
-cd frontend
+cd tools-speech-therapy-team4-feature-final-frontend-jsy
 npm install
 npm run dev
 ```
 
-기본 주소:
-
-```text
-http://localhost:3000
-```
+기본 주소: `http://localhost:3000`
 
 ### 3️⃣ 감정 추론 서버 실행
 
 감정 서버는 Python 3.10과 `GNN_v2.keras` 모델 파일이 필요해요.
 
 ```powershell
-cd emotion-server
+cd tools-speech-therapy-team4\python-server
 py -3.10 -m venv .venv
 .venv\Scripts\pip.exe install -r requirements-server.txt
 .venv\Scripts\uvicorn.exe main_v2:app --host 127.0.0.1 --port 8001
 ```
 
-환경 변수 목록은 각 폴더의 `.env.example`을 참고해 주세요.
+상세 환경 변수와 Azure 연동 방법은 [프런트엔드 README](./tools-speech-therapy-team4-feature-final-frontend-jsy/README.md)와 [백엔드 README](./tools-speech-therapy-team4-feature-final-backend-jsy/README.md)를 참고해 주세요.
 
 ---
 
 ## 🔄 서비스 동작 과정
 
-![영톡톡 서비스 동작 과정](./workflow.png)
+[![영톡톡 서비스 동작 과정](./workflow.png)](https://github.com/gunnysis/tools-speech-therapy-team4/blob/feature-final-media-seoyoung/workflow.png)
 
 1. 보호자가 아이의 프로필과 학습 목표를 입력해요.
 2. RAG로 학습·안전 지침을 검색하고 맞춤형 동화를 생성해요.
@@ -227,11 +225,12 @@ py -3.10 -m venv .venv
 
 ## 🎯 기대 효과
 
-- 아이의 관심사를 반영해 말하기 학습 몰입도 향상
-- 반복 훈련을 이야기 중심의 능동적인 학습으로 전환
-- 감정 상태를 고려한 아동 친화적 학습 경험 제공
-- 발음 점수 노출을 최소화해 말하기에 대한 심리적 부담 완화
-- 보호자가 아동의 학습 결과를 지속적으로 확인할 수 있는 기반 제공
+- **가성비 높은 언어 치료 보조:** 시간과 공간 제약 없이 맞춤형 학습을 저비용으로 제공
+- **이탈 없는 개인화 학습:** 아이가 좋아하는 관심사로 학습해 자발적인 지속 학습이 가능
+- **말하기 학습 몰입도 향상:** 반복 훈련을 이야기 중심의 능동적인 학습으로 전환
+- **아동 친화적 경험:** 감정 상태를 고려하고, 점수 노출을 최소화해 심리적 부담 완화
+- **건강한 디지털 스크린 타임:** 숏폼 콘텐츠를 대체하는 안전하고 교육적인 몰입 경험 제공
+- **학습 기록 관리:** 보호자가 아동의 학습 결과를 지속적으로 확인할 수 있는 기반 제공
 
 ---
 
