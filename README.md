@@ -1,5 +1,9 @@
 # 🗣️ 영톡톡
 
+<p align="center">
+  <img src="./docs/images/youngtoktok-logo.jpg" alt="영톡톡 로고" width="520" />
+</p>
+
 🏆 심사 및 투표 결과 1위 팀으로 선정
 
 > **AI 동화와 감정·발음 피드백을 활용한 아동 말하기 학습 서비스**
@@ -214,6 +218,10 @@ py -3.10 -m venv .venv
 ## 🔄 서비스 동작 과정
 
 [![영톡톡 서비스 동작 과정](./workflow.png)](https://github.com/gunnysis/tools-speech-therapy-team4/blob/feature-final-media-seoyoung/workflow.png)
+
+### 상세 Web User Flow
+
+![영톡톡 Web User Flow](./docs/images/youngtoktok-user-flow.jpg)
 
 1. 보호자가 아이의 프로필과 학습 목표를 입력해요.
 2. RAG로 학습·안전 지침을 검색하고 맞춤형 동화를 생성해요.
